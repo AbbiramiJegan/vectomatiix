@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>About: Vectomatiix Engineering</title>
+    <meta
+      name="description"
+      content="About Vectomatiix Engineering and Muniandy: an engineering and automation company focused on practical industrial solutions."
+    />
+    <meta name="theme-color" content="#082232" />
+    <link rel="preload" href="assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('vx-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ===== NAVIGATION ===== -->
+    <header class="nav" id="nav">
+      <div class="wrap">
+        <a class="brand" href="index.html" aria-label="Vectomatiix Engineering. home">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="39" height="39" fill="none" stroke="currentColor" stroke-opacity=".35"></rect>
+            <path d="M9 11 L20 30 L31 11" fill="none" stroke-width="3" style="stroke:var(--hi)"></path>
+            <path d="M27 11 H31 V15" fill="none" stroke-width="2" style="stroke:var(--accent-text)"></path>
+            <circle cx="20" cy="30" r="2.6" style="fill:var(--hi)"></circle>
+          </svg>
+          <span>
+            <b>VECTOMATIIX</b>
+            <small>ENGINEERING</small>
+          </span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">HOME</a></li>
+          <li><a href="about.html" aria-current="page">ABOUT</a></li>
+          <li><a href="solutions.html">SOLUTIONS</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
+        </ul>
+        <span class="nav-cta">
+          <a class="btn" href="contact.html">
+            <span>Enquire now</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"></path></svg>
+        </button>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <a class="dl" href="index.html">
+        Home
+        <span>01</span>
+      </a>
+      <a class="dl" href="about.html" aria-current="page">
+        About
+        <span>02</span>
+      </a>
+      <a class="dl" href="solutions.html">
+        Solutions
+        <span>03</span>
+      </a>
+      <a class="dl" href="contact.html">
+        Contact
+        <span>04</span>
+      </a>
+      <a class="btn" href="contact.html">
+        <span>Enquire now</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <!-- ===== PAGE HEADER ===== -->
+      <section class="phero">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap phero-inner">
+          <nav class="crumbs label" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">About</span>
+          </nav>
+          <div class="phero-grid">
+            <h1 class="display">
+              <span class="line-mask">
+                <span>
+                  About
+                  <br />
+                  Vectomatiix
+                </span>
+              </span>
+            </h1>
+            <div>
+              <p class="lead">
+                An engineering and automation company built around practical, reliable solutions for industry.
+              </p>
+              <!-- <p class="label" style="margin-top: 24px">Lunas · Kulim · Kedah</p> -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT VECTOMATIIX ===== -->
+      <section class="sec" aria-labelledby="ab-h">
+        <div class="wrap split">
+          <div class="split-l">
+            <div class="eyebrow">
+              <i aria-hidden="true"></i>
+              <span class="label">The company</span>
+              <span class="label ref">VE / A1</span>
+            </div>
+            <h2 class="display h2" id="ab-h">Practical engineering.</h2>
+          </div>
+          <div class="rv">
+            <p class="big-copy">
+              Vectomatiix Engineering works across industrial automation, engineering design, PLC programming and
+              maintenance, helping facilities build systems that run reliably and stay supportable.
+            </p>
+            <p class="body">
+              <span class="ph">
+                [Company introduction goes here??]
+              </span>
+            </p>
+            <p class="body">
+              <span class="ph">
+                [Add what differentiates Vectomatiix??]
+              </span>
+            </p>
+            <ul class="focus-list">
+              <li>
+                <a href="solutions/automation.html">
+                  <span class="label">01</span>
+                  <span>
+                    <b>Automation</b>
+                    <span class="d">Industrial automation systems and implementation.</span>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="solutions/design.html">
+                  <span class="label">02</span>
+                  <span>
+                    <b>Design</b>
+                    <span class="d">Engineering and system design solutions.</span>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="solutions/plc-programming.html">
+                  <span class="label">03</span>
+                  <span>
+                    <b>PLC Programming</b>
+                    <span class="d">PLC programming, control logic and system integration.</span>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="solutions/maintenance.html">
+                  <span class="label">04</span>
+                  <span>
+                    <b>Maintenance</b>
+                    <span class="d">Maintenance, troubleshooting and engineering support.</span>
+                  </span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ABOUT ANDYYY ===== -->
+      <section class="sec" style="background: var(--surface); border-block: 1px solid var(--line)" aria-labelledby="mu-h">
+        <div class="wrap person">
+          <figure class="portrait" style="margin: 0">
+            <div class="grid-bg" aria-hidden="true"></div>
+            <div class="mono-m" aria-hidden="true">M</div>
+            <span class="tick a" aria-hidden="true"></span>
+            <span class="tick b" aria-hidden="true"></span>
+            <figcaption class="corner tl label">Portrait</figcaption>
+            <span class="corner br label"><span class="ph">[Add portrait photo]</span></span>
+          </figure>
+          <div class="rv">
+            <div class="eyebrow">
+              <i aria-hidden="true"></i>
+              <span class="label">About Muniandy</span>
+              <span class="label ref">VE / A2</span>
+            </div>
+            <h2 class="display" id="mu-h">Muniandy</h2>
+            <p class="role label"><span class="ph">[Role / title]</span></p>
+            <div class="spec">
+              <div class="spec-row">
+                <span class="label">Engineering background</span>
+                <p class="body">
+                  <span class="ph">
+                    [Add professional background here???]
+                  </span>
+                </p>
+              </div>
+              <div class="spec-row">
+                <span class="label">Experience</span>
+                <p class="body">
+                  <span class="ph">
+                    [Add experience??]
+                  </span>
+                </p>
+              </div>
+              <div class="spec-row">
+                <span class="label">Philosophy</span>
+                <p class="body">
+                  <span class="ph">[Add something!!!]</span>
+                </p>
+              </div>
+              <div class="spec-row">
+                <span class="label">Approach</span>
+                <p class="body">
+                  <span class="ph">
+                    [Add how you approache a project??]
+                  </span>
+                </p>
+              </div>
+            </div>
+            <blockquote class="quote">
+              “<span class="ph">[Add a short quote??]</span>”
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== START A PROJECT ===== -->
+      <section class="cta-band" aria-label="Start a project">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap cta-inner">
+          <div>
+            <div class="eyebrow">
+              <i aria-hidden="true"></i>
+              <span class="label">Enquiry</span>
+              <span class="label ref">VE / START</span>
+            </div>
+            <h2 class="display rv">
+              Talk to the
+              <span>engineer.</span>
+            </h2>
+          </div>
+          <div class="ctas">
+            <a class="btn" href="contact.html">
+              <span>Start a project</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="btn ghost" href="solutions.html">
+              <span>Explore solutions</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+      <div class="wrap">
+        <div class="f-grid">
+          <div class="f-brand">
+            <a class="brand" href="index.html">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <rect
+                  x="0.5"
+                  y="0.5"
+                  width="39"
+                  height="39"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-opacity=".35"
+                ></rect>
+                <path d="M9 11 L20 30 L31 11" fill="none" stroke-width="3" style="stroke:var(--hi)"></path>
+                <path d="M27 11 H31 V15" fill="none" stroke-width="2" style="stroke:var(--accent-text)"></path>
+                <circle cx="20" cy="30" r="2.6" style="fill:var(--hi)"></circle>
+              </svg>
+              <span>
+                <b>VECTOMATIIX</b>
+                <small>ENGINEERING</small>
+              </span>
+            </a>
+            <p>Automation, design, PLC programming and maintenance for industrial systems.</p>
+          </div>
+          <div>
+            <h4 class="label">Navigation</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="solutions.html">Solutions</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label">Solutions</h4>
+            <ul>
+              <li><a href="solutions/automation.html">Automation</a></li>
+              <li><a href="solutions/design.html">Design</a></li>
+              <li><a href="solutions/plc-programming.html">PLC Programming</a></li>
+              <li><a href="solutions/maintenance.html">Maintenance</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label">Location</h4>
+            <address>
+              Lunas, Kulim,
+              <br />
+              Kedah, Malaysia
+            </address>
+          </div>
+          <div>
+            <h4 class="label">Contact</h4>
+            <ul>
+              <li><span class="ph">[Email address]</span></li>
+              <li><span class="ph">[Phone number]</span></li>
+              <li><a href="contact.html">Send an enquiry →</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-word" aria-hidden="true">VECTOMATIIX</div>
+        <div class="f-bottom label">
+          <span>
+            ©
+            <span data-year>2026</span>
+            Vectomatiix Engineering
+          </span>
+          <!-- <span>Lunas · Kulim · Kedah</span> -->
+        </div>
+      </div>
+    </footer>
+
+    <div class="wipe" id="wipe" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+  </body>
+</html>
