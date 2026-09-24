@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>PLC Programming — Vectomatiix Engineering</title>
+    <meta
+      name="description"
+      content="PLC programming, control logic, system integration, testing and commissioning by Vectomatiix Engineering."
+    />
+    <meta name="theme-color" content="#082232" />
+    <link rel="preload" href="../assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      /* Theme: saved choice, otherwise the visitor's device setting. Runs before the page paints to avoid a flash. */
+      (function () {
+        var t;
+        try { t = localStorage.getItem('vx-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      })();
+    </script>
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../app.js" defer></script>
+  </head>
+  <body>
+    <!--
+  Editing notes
+  - All page text is in this file. Text in [square brackets] with class="ph" is placeholder copy: replace it with real content.
+  - The navigation, footer and mobile menu are repeated on every page. If you change one, change it in all 8 files.
+-->
+    <a class="skip" href="#main">Skip to content</a>
+
+    <!-- ===== NAVIGATION ===== -->
+    <header class="nav" id="nav">
+      <div class="wrap">
+        <a class="brand" href="../index.html" aria-label="Vectomatiix Engineering — home">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="0.5" y="0.5" width="39" height="39" fill="none" stroke="currentColor" stroke-opacity=".35"></rect>
+            <path d="M9 11 L20 30 L31 11" fill="none" stroke-width="3" style="stroke:var(--hi)"></path>
+            <path d="M27 11 H31 V15" fill="none" stroke-width="2" style="stroke:var(--accent-text)"></path>
+            <circle cx="20" cy="30" r="2.6" style="fill:var(--hi)"></circle>
+          </svg>
+          <span>
+            <b>VECTOMATIIX</b>
+            <small>ENGINEERING</small>
+          </span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../index.html">HOME</a></li>
+          <li><a href="../about.html">ABOUT</a></li>
+          <li><a href="../solutions.html" aria-current="page">SOLUTIONS</a></li>
+          <li><a href="../contact.html">CONTACT</a></li>
+        </ul>
+        <span class="nav-cta">
+          <a class="btn" href="../contact.html">
+            <span>Enquire now</span>
+            <span class="arr" aria-hidden="true">→</span>
+          </a>
+        </span>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
+          <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"></path></svg>
+        </button>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="drawer" id="drawer" aria-hidden="true">
+      <a class="dl" href="../index.html">
+        Home
+        <span>01</span>
+      </a>
+      <a class="dl" href="../about.html">
+        About
+        <span>02</span>
+      </a>
+      <a class="dl" href="../solutions.html" aria-current="page">
+        Solutions
+        <span>03</span>
+      </a>
+      <a class="dl" href="../contact.html">
+        Contact
+        <span>04</span>
+      </a>
+      <a class="btn" href="../contact.html">
+        <span>Enquire now</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <!-- ===== SOLUTION HEADER ===== -->
+      <section class="phero sd-hero">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap phero-inner">
+          <nav class="crumbs label" aria-label="Breadcrumb">
+            <a href="../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="../solutions.html">Solutions</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">PLC Programming</span>
+          </nav>
+          <div class="phero-grid">
+            <div>
+              <div class="num-big" aria-hidden="true">03</div>
+              <h1 class="display" style="margin-top: 12px">
+                <span class="line-mask"><span>PLC Programming</span></span>
+              </h1>
+              <p class="lead">
+                PLC programming, control logic and integration, written to be predictable in operation and readable by
+                whoever maintains it next.
+              </p>
+              <div class="hero-ctas">
+                <a class="btn" href="../contact.html?service=PLC%20Programming">
+                  <span>Enquire about PLC programming</span>
+                  <span class="arr" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+            <div class="sd-vis vis-anim">
+              <span class="label corner-l">FIG. 03</span>
+              <svg class="ta" viewBox="0 0 240 180" aria-hidden="true">
+                <path d="M14 10 V170 M226 10 V170" class="s"></path>
+                <path d="M14 60 H54 M66 60 H104 M116 60 H170 M198 60 H226" class="s2"></path>
+                <path d="M54 48 V72 M66 48 V72 M104 48 V72 M116 48 V72 M110 72 L110 48" class="s"></path>
+                <path d="M104 48 L116 72" class="s"></path>
+                <path d="M172 50 A12 12 0 0 0 172 70 M196 50 A12 12 0 0 1 196 70" class="s"></path>
+                <path d="M14 60 H54 M66 60 H104 M116 60 H170 M198 60 H226" class="s flow"></path>
+                <path d="M14 124 H54 M66 124 H170 M198 124 H226" class="s2"></path>
+                <path d="M54 112 V136 M66 112 V136" class="s"></path>
+                <path d="M40 60 V124" class="s2"></path>
+                <path d="M172 114 A12 12 0 0 0 172 134 M196 114 A12 12 0 0 1 196 134" class="s"></path>
+                <text x="52" y="40">I0.0</text>
+                <text x="102" y="40">I0.1</text>
+                <text x="172" y="40">Q0.0</text>
+                <text x="52" y="104">Q0.0</text>
+                <text x="172" y="104">Q0.1</text>
+              </svg>
+              <span class="label corner-r">VE-PLC</span>
+            </div>
+          </div>
+          <nav class="toc" aria-label="On this page">
+            <a href="#sec-plc">PLC programming</a>
+            <a href="#sec-logic">Control logic</a>
+            <a href="#sec-integration">System integration</a>
+            <a href="#sec-testing">Testing &amp; commissioning</a>
+            <a href="#sec-troubleshooting">Troubleshooting</a>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ===== PLC ===== -->
+      <section class="sd-sec" id="sec-plc">
+        <div class="wrap">
+          <div class="sd-head">
+            <div>
+              <div class="eyebrow">
+                <i aria-hidden="true"></i>
+                <span class="label">PLC programming</span>
+                <span class="label ref">VE-PLC.01</span>
+              </div>
+            </div>
+            <div class="rv">
+              <h2 class="display" style="font-size: clamp(1.9rem, 3.8vw, 3.4rem); margin-bottom: 32px">
+                Logic that behaves the same every cycle.
+              </h2>
+              <p class="body">
+                The PLC program is where a machine’s behaviour is defined. Clear structure, consistent naming and
+                considered fault handling make the difference between a system that runs and one that can be supported
+                for years.
+              </p>
+              <p class="body">
+                <span class="ph">[Add the PLC platforms and programming environments Vectomatiix works with]</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== LOGIC ===== -->
+      <section class="sd-sec alt" id="sec-logic">
+        <div class="wrap">
+          <div class="sd-head">
+            <div>
+              <div class="eyebrow">
+                <i aria-hidden="true"></i>
+                <span class="label">Control logic</span>
+                <span class="label ref">VE-PLC.02</span>
+              </div>
+            </div>
+            <h2 class="display rv">Sequences, interlocks and fault handling.</h2>
+          </div>
+          <div class="feat">
+            <p class="body rv" style="font-size: 1.15rem">
+              Control logic covers how a system starts, runs, stops and recovers: machine sequences, safety-related
+              interlocks handled alongside the appropriate safety systems, alarms, and the states an operator sees.
+              Logic is structured so each function can be traced, tested and changed without side effects.
+            </p>
+            <div class="sd-vis rv vis-anim">
+              <span class="label corner-l">FIG. 03</span>
+              <svg class="ta" viewBox="0 0 240 180" aria-hidden="true">
+                <path d="M14 10 V170 M226 10 V170" class="s"></path>
+                <path d="M14 60 H54 M66 60 H104 M116 60 H170 M198 60 H226" class="s2"></path>
+                <path d="M54 48 V72 M66 48 V72 M104 48 V72 M116 48 V72 M110 72 L110 48" class="s"></path>
+                <path d="M104 48 L116 72" class="s"></path>
+                <path d="M172 50 A12 12 0 0 0 172 70 M196 50 A12 12 0 0 1 196 70" class="s"></path>
+                <path d="M14 60 H54 M66 60 H104 M116 60 H170 M198 60 H226" class="s flow"></path>
+                <path d="M14 124 H54 M66 124 H170 M198 124 H226" class="s2"></path>
+                <path d="M54 112 V136 M66 112 V136" class="s"></path>
+                <path d="M40 60 V124" class="s2"></path>
+                <path d="M172 114 A12 12 0 0 0 172 134 M196 114 A12 12 0 0 1 196 134" class="s"></path>
+                <text x="52" y="40">I0.0</text>
+                <text x="102" y="40">I0.1</text>
+                <text x="172" y="40">Q0.0</text>
+                <text x="52" y="104">Q0.0</text>
+                <text x="172" y="104">Q0.1</text>
+              </svg>
+              <span class="label corner-r">VE-PLC</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- ===== INTEGRATION ===== -->
+      <section class="sd-sec" id="sec-integration">
+        <div class="wrap">
+          <div class="sd-head">
+            <div>
+              <div class="eyebrow">
+                <i aria-hidden="true"></i>
+                <span class="label">System integration</span>
+                <span class="label ref">VE-PLC.03</span>
+              </div>
+            </div>
+            <h2 class="display rv">Connecting the system together.</h2>
+          </div>
+          <div class="cap-grid">
+            <div class="cap rv">
+              <span class="k">01</span>
+              <h3 class="h3">Field devices</h3>
+              <p>Integrating sensors, actuators and drives with the controller.</p>
+            </div>
+            <div class="cap rv">
+              <span class="k">02</span>
+              <h3 class="h3">Operator interfaces</h3>
+              <p>Linking the control program to HMI screens and operator controls.</p>
+            </div>
+            <div class="cap rv">
+              <span class="k">03</span>
+              <h3 class="h3">Machine-to-machine</h3>
+              <p>Exchanging signals and data between controllers and equipment.</p>
+            </div>
+            <div class="cap rv">
+              <span class="k">04</span>
+              <h3 class="h3">Existing systems</h3>
+              <p>Adding to or modifying programs already in service.</p>
+            </div>
+          </div>
+          <p class="ph-note" style="margin-top: 28px">Confirm integration scope, protocols and HMI platforms</p>
+        </div>
+      </section>
+      <!-- ===== TESTING ===== -->
+      <section class="sd-sec alt" id="sec-testing">
+        <div class="wrap">
+          <div class="sd-head">
+            <div>
+              <div class="eyebrow">
+                <i aria-hidden="true"></i>
+                <span class="label">Testing &amp; commissioning</span>
+                <span class="label ref">VE-PLC.04</span>
+              </div>
+            </div>
+            <h2 class="display rv">Proven before it goes live.</h2>
+          </div>
+          <ol class="steps" style="list-style: none; padding: 0; margin: 0">
+            <li class="step rv">
+              <span class="dot">01</span>
+              <h3 class="h3">Offline review</h3>
+              <p>Check program structure and logic against the specification.</p>
+            </li>
+            <li class="step rv">
+              <span class="dot">02</span>
+              <h3 class="h3">Simulation</h3>
+              <p>Test sequences and fault cases before site work where possible.</p>
+            </li>
+            <li class="step rv">
+              <span class="dot">03</span>
+              <h3 class="h3">I/O checks</h3>
+              <p>Verify every signal between field and controller on site.</p>
+            </li>
+            <li class="step rv">
+              <span class="dot">04</span>
+              <h3 class="h3">Commissioning</h3>
+              <p>Run the system, tune and confirm operation with the client.</p>
+            </li>
+            <li class="step rv">
+              <span class="dot">05</span>
+              <h3 class="h3">Handover</h3>
+              <p>Provide program backups and documentation.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <!-- ===== TROUBLESHOOTING ===== -->
+      <section class="sd-sec" id="sec-troubleshooting">
+        <div class="wrap">
+          <div class="sd-head">
+            <div>
+              <div class="eyebrow">
+                <i aria-hidden="true"></i>
+                <span class="label">Troubleshooting</span>
+                <span class="label ref">VE-PLC</span>
+              </div>
+            </div>
+            <div>
+              <p class="statement rv">
+                When logic misbehaves,
+                <span>find the cause.</span>
+              </p>
+              <p class="body rv" style="margin-top: 32px">
+                Intermittent faults, unexpected stops and legacy programs without documentation are common.
+                Troubleshooting works from the program and the machine together to find the root cause, correct it and
+                record what changed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="wrap next-sol">
+        <span class="label">Next solution</span>
+        <a class="big" href="../solutions/maintenance.html">
+          <span class="label" style="font-size: 0.8rem">04</span>
+          Maintenance
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- ===== START A PROJECT ===== -->
+      <section class="cta-band" aria-label="Start a project">
+        <div class="grid-bg" aria-hidden="true"></div>
+        <div class="wrap cta-inner">
+          <div>
+            <div class="eyebrow">
+              <i aria-hidden="true"></i>
+              <span class="label">Enquiry</span>
+              <span class="label ref">VE / START</span>
+            </div>
+            <h2 class="display rv">
+              Scope your
+              <span>PLC programming</span>
+              project.
+            </h2>
+          </div>
+          <div class="ctas">
+            <a class="btn" href="../contact.html?service=PLC%20Programming">
+              <span>Start a project</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+            <a class="btn ghost" href="../solutions.html">
+              <span>Explore solutions</span>
+              <span class="arr" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" id="footer">
+      <div class="wrap">
+        <div class="f-grid">
+          <div class="f-brand">
+            <a class="brand" href="../index.html">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <rect
+                  x="0.5"
+                  y="0.5"
+                  width="39"
+                  height="39"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-opacity=".35"
+                ></rect>
+                <path d="M9 11 L20 30 L31 11" fill="none" stroke-width="3" style="stroke:var(--hi)"></path>
+                <path d="M27 11 H31 V15" fill="none" stroke-width="2" style="stroke:var(--accent-text)"></path>
+                <circle cx="20" cy="30" r="2.6" style="fill:var(--hi)"></circle>
+              </svg>
+              <span>
+                <b>VECTOMATIIX</b>
+                <small>ENGINEERING</small>
+              </span>
+            </a>
+            <p>Automation, design, PLC programming and maintenance for industrial systems.</p>
+          </div>
+          <div>
+            <h4 class="label">Navigation</h4>
+            <ul>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="../about.html">About</a></li>
+              <li><a href="../solutions.html">Solutions</a></li>
+              <li><a href="../contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label">Solutions</h4>
+            <ul>
+              <li><a href="../solutions/automation.html">Automation</a></li>
+              <li><a href="../solutions/design.html">Design</a></li>
+              <li><a href="../solutions/plc-programming.html">PLC Programming</a></li>
+              <li><a href="../solutions/maintenance.html">Maintenance</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="label">Location</h4>
+            <address>
+              Lunas, Kulim,
+              <br />
+              Kedah, Malaysia
+            </address>
+          </div>
+          <div>
+            <h4 class="label">Contact</h4>
+            <ul>
+              <li><span class="ph">[Email address]</span></li>
+              <li><span class="ph">[Phone number]</span></li>
+              <li><a href="../contact.html">Send an enquiry →</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="f-word" aria-hidden="true">VECTOMATIIX</div>
+        <div class="f-bottom label">
+          <span>
+            ©
+            <span data-year>2026</span>
+            Vectomatiix Engineering
+          </span>
+          <span>Lunas · Kulim · Kedah</span>
+        </div>
+      </div>
+    </footer>
+
+    <div class="wipe" id="wipe" aria-hidden="true">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </div>
+  </body>
+</html>
