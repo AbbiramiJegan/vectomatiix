@@ -1,16 +1,24 @@
 /* =========================================================
-   VECTOMATIIX ENGINEERING: site behaviour
-   All page content lives in the HTML files. This file only adds: navigation state, mobile menu, page transitions, scroll reveals,
+   VECTOMATRIIX ENGINEERING — site behaviour
+   All page content lives in the HTML files. This file only adds:
+   navigation state, mobile menu, page transitions, scroll reveals,
    the enquiry form, and the map fallback.
    ========================================================= */
 
 /* ---------------------------------------------------------
-   ENQUIRY SUBMISSION: connect backend here
+   ENQUIRY SUBMISSION — connect your backend here
    (Formspree, EmailJS, your own API...). Resolve on success,
    throw an Error on failure.
    --------------------------------------------------------- */
 async function submitEnquiry(payload) {
-  await new Promise((r) => setTimeout(r, 1100)); // simulated delay: no backend connected yet !!!
+  // Example:
+  // const r = await fetch('https://your-endpoint', {
+  //   method: 'POST',
+  //   headers: { 'Content-Type': 'application/json' },
+  //   body: JSON.stringify(payload)
+  // });
+  // if (!r.ok) throw new Error('Submission failed');
+  await new Promise((r) => setTimeout(r, 1100)); // simulated delay: no backend connected yet
   console.info("[Enquiry not sent: no backend configured]", payload);
 }
 
@@ -20,7 +28,9 @@ async function submitEnquiry(payload) {
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Light / dark theme toggle ---------- */
+  /* ---------- Light / dark theme toggle ----------
+     The starting theme is set by the small script in each page's <head>.
+     A visitor's choice is remembered on their device. */
   const root = document.documentElement;
   function updateToggleLabels() {
     const light = root.getAttribute("data-theme") === "light";
@@ -121,7 +131,7 @@ async function submitEnquiry(payload) {
       } catch (e) {}
     },
   };
-
+  // Arriving from an internal link: start covered, then reveal
   if (wipe && !reduceMotion && store.get()) {
     wipe.classList.add("enter");
     requestAnimationFrame(() =>
@@ -132,7 +142,7 @@ async function submitEnquiry(payload) {
     );
   }
   store.clear();
-  
+  // Leaving via an internal page link: cover, then navigate
   document.addEventListener("click", (e) => {
     const a = e.target.closest("a[href]");
     if (!a || !wipe || reduceMotion) return;
@@ -141,7 +151,7 @@ async function submitEnquiry(payload) {
     const url = new URL(a.href, location.href);
     if (url.origin !== location.origin && location.protocol !== "file:") return;
     if (!/\.html$/.test(url.pathname) && !url.pathname.endsWith("/")) return;
-    if (url.pathname === location.pathname && url.search === location.search) return; 
+    if (url.pathname === location.pathname && url.search === location.search) return; // same page / in-page anchor
     e.preventDefault();
     setMenu(false);
     wipe.classList.remove("leave");
@@ -151,12 +161,12 @@ async function submitEnquiry(payload) {
       location.href = a.href;
     }, 480);
   });
-  
+  // Coming back via the browser's back button (page restored from cache)
   window.addEventListener("pageshow", (e) => {
     if (e.persisted && wipe) wipe.classList.remove("cover", "enter");
   });
 
-  
+  /* ---------- Scroll reveals (only items that start below the fold) ---------- */
   if (!reduceMotion && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) =>
@@ -178,7 +188,7 @@ async function submitEnquiry(payload) {
     });
   }
 
-  /* ---------- Map ---------- */
+  /* ---------- Map: fall back to a static plate where embeds are blocked (e.g. previews) ---------- */
   const liveMap = $("[data-live-map]");
   if (liveMap && /claude|anthropic/i.test(location.hostname)) {
     liveMap.remove();
@@ -191,6 +201,7 @@ async function submitEnquiry(payload) {
   if (!form) return;
   const success = $("#success");
 
+  // Preselect the service from links such as contact.html?service=Automation
   const wanted = new URLSearchParams(location.search).get("service");
   const select = $("#f-service");
   if (wanted && select && Array.from(select.options).some((o) => o.value === wanted)) select.value = wanted;

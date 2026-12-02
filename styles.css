@@ -9,7 +9,8 @@
 @font-face{font-family:"IBM Plex Mono";src:url(assets/fonts/ibm-plex-mono-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 
 /* =========================================================
-   VECTOMATIIX ENGINEERING 
+   VECTOMATRIIX ENGINEERING — design tokens
+   Palette derived from the supplied "Deep Ocean Blue" reference.
    Two themes: dark (default look) and light. Toggle sets data-theme on <html>.
    ========================================================= */
 :root{
@@ -100,6 +101,7 @@
 }
 .cta-band, .footer{color:var(--text)}
 
+/* Smooth colour change while switching theme (class added briefly by app.js) */
 html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after{
   transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease !important;
 }
@@ -134,7 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .label{font-family:var(--f-mono);font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .tnum{font-variant-numeric:tabular-nums}
 
-/* placeholder copy */
+/* placeholder copy — visible, deliberate, easy to find */
 .ph{
   color:var(--ph-fg);background:var(--ph-bg);
   border:1px dashed var(--ph-bd);padding:.05em .4em;
@@ -185,14 +187,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .nav.scrolled .wrap{height:62px}
 .brand{display:flex;align-items:center;gap:12px;flex:none}
 .brand svg{width:34px;height:34px}
-.brand b{font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:1.05rem;letter-spacing:.02em;line-height:1}
+.brand b{font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:800;font-size:1.05rem;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.brand b span{font-weight:500;color:var(--muted)}
 .brand small{display:block;font-family:var(--f-mono);font-size:.6rem;letter-spacing:.3em;color:var(--muted);margin-top:4px}
 .nav-links{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-block:0}
 .nav-links a{position:relative;display:block;padding:10px 14px;font-family:var(--f-mono);font-size:.75rem;letter-spacing:.16em;color:var(--muted);transition:color .25s}
 .nav-links a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--hi);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--text)}
 .nav-links a:hover::after,.nav-links a[aria-current="page"]::after{transform:scaleX(1)}
-.nav .btn{min-height:44px}
+.nav .btn{min-height:44px;white-space:nowrap}
 .burger{display:none;margin-left:auto;width:48px;height:48px;border:1px solid var(--line-strong);background:transparent;position:relative}
 .burger span{position:absolute;left:13px;right:13px;height:1.5px;background:var(--text);transition:transform .35s var(--ease),opacity .2s}
 .burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:23px}.burger span:nth-child(3){top:28px}
@@ -225,27 +228,20 @@ main:focus{outline:none}
 /* ---------- Reveal (content is visible at rest; JS only defers items below the fold) ---------- */
 .rv{transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.wait{opacity:0;transform:translateY(28px)}
-
+/* Mask for the headline rise animation. Padding + equal negative margin gives descenders (g, p, y) and
+   overshooting glyphs room inside the clipping box without changing the layout. */
 .line-mask{display:block;overflow:hidden;padding:.08em .1em .22em;margin:-.08em -.1em -.22em}
 .line-mask > span{display:block;animation:rise 1s var(--ease) both}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
 
-/* ---------- Blueprint grid backdrop ---------- */
-.grid-bg{
-  background-image:
-    linear-gradient(var(--line) 1px,transparent 1px),
-    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:88px 88px;background-position:-1px -1px;
-}
 
 /* =========================================================
    HERO (home)
    ========================================================= */
 .hero{position:relative;padding-top:calc(var(--nav-h) + clamp(40px,7vw,96px) + env(safe-area-inset-top,0px));padding-bottom:0;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .grid-bg{position:absolute;inset:0;opacity:.55;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 95%)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:12px 32px;margin-bottom:clamp(28px,4vw,48px);position:relative}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:end}
-.hero h1 .co{display:block;font-family:var(--f-mono);font-weight:500;font-size:clamp(.8rem,1.1vw,.95rem);letter-spacing:.32em;color:var(--accent-text);margin-bottom:28px;font-variation-settings:normal}
+.hero h1 .co{display:block;font-size:clamp(2.2rem,4.6vw,4.4rem);font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--text);margin-bottom:28px}
 .hero h1{font-size:var(--fs-hero)}
 .hero h1 .l2{color:var(--accent-text)}
 .hero .lead{margin-top:32px}
@@ -336,7 +332,7 @@ main:focus{outline:none}
 .tile:hover .ta .rot{transform:rotate(90deg)}
 
 /* =========================================================
-   LOGO 
+   LOGO MARQUEE
    ========================================================= */
 .worked{padding-block:clamp(72px,9vw,128px);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .worked-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:48px}
@@ -360,7 +356,6 @@ main:focus{outline:none}
    CTA band
    ========================================================= */
 .cta-band{position:relative;padding-block:clamp(88px,11vw,160px);overflow:hidden;background:var(--ocean)}
-.cta-band .grid-bg{position:absolute;inset:0;opacity:.6}
 .cta-inner{position:relative;display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:40px;align-items:end}
 .cta-band .display{font-size:clamp(2.4rem,6vw,5.5rem)}
 .cta-band .display span{color:var(--accent-text)}
@@ -385,7 +380,6 @@ main:focus{outline:none}
    INNER PAGE HERO
    ========================================================= */
 .phero{position:relative;padding-top:calc(var(--nav-h) + clamp(56px,9vw,128px) + env(safe-area-inset-top,0px));padding-bottom:clamp(56px,7vw,96px);border-bottom:1px solid var(--line);overflow:hidden}
-.phero .grid-bg{position:absolute;inset:0;opacity:.45;mask-image:linear-gradient(180deg,#000,transparent);-webkit-mask-image:linear-gradient(180deg,#000,transparent)}
 .phero-inner{position:relative}
 .crumbs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
 .crumbs a:hover{color:var(--text)}
@@ -404,7 +398,6 @@ main:focus{outline:none}
 .focus-list span.d{display:block;color:var(--muted);font-size:.95rem;margin-top:4px}
 .person{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(32px,6vw,112px);align-items:start}
 .portrait{position:sticky;top:calc(var(--nav-h) + 32px);aspect-ratio:4/5;max-width:100%;border:1px solid var(--line-strong);background:var(--surface);overflow:hidden}
-.portrait .grid-bg{position:absolute;inset:0;opacity:.7}
 .portrait .mono-m{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-variation-settings:"wdth" 125;font-weight:900;font-size:clamp(8rem,20vw,16rem);color:transparent;-webkit-text-stroke:1px var(--outline-text);line-height:1}
 .portrait .corner{position:absolute;padding:14px 16px}
 .portrait .tl{top:0;left:0}.portrait .br{bottom:0;right:0;text-align:right}
@@ -522,13 +515,16 @@ main:focus{outline:none}
 
 /* =========================================================
    FIT-TO-COLUMN HEADLINES
+   Large headlines are sized against their own column (container query units)
+   so long words like "Engineering" or "Programming" never overflow or get clipped.
    ========================================================= */
 .hero-grid > div:first-child,
 .phero-grid > :first-child,
 .footer .wrap{container-type:inline-size}
-.hero h1{font-size:min(var(--fs-hero), 14.6cqi)}
+.hero h1{font-size:min(clamp(1.6rem,2.8vw,2.75rem), 7.4cqi)}
+.hero h1 .co{font-size:min(clamp(2.2rem,4.6vw,4.4rem), 8.4cqi)}
 .phero h1.display{font-size:min(var(--fs-h1), 12.5cqi)}
-.f-word{font-size:min(11.4rem, 10.8cqi)}
+.f-word{font-size:min(10.4rem, 9.8cqi)}
 
 /* =========================================================
    RESPONSIVE
@@ -581,6 +577,28 @@ main:focus{outline:none}
   .hero-meta .label:nth-child(n+3){display:none}
 }
 .rail-hint{display:none;justify-content:space-between;margin-top:18px}
+
+
+/* Brand name on one line: scale it down as the bar gets narrower */
+@media (max-width:1240px){
+  .nav .wrap{gap:20px}
+  .nav-links a{padding-inline:10px}
+  .nav-links a::after{left:10px;right:10px}
+  .brand b{font-size:.9rem}
+}
+@media (max-width:1060px){ .brand b{font-size:.8rem} }
+@media (max-width:1000px) and (min-width:901px){ .brand b{font-size:.7rem} .nav-links a{padding-inline:7px;letter-spacing:.12em} .nav-links a::after{left:7px;right:7px} .nav .btn{padding-inline:16px} }
+@media (max-width:900px){ .brand b{font-size:.95rem} }
+@media (max-width:560px){
+  .brand{gap:10px}
+  .brand svg{width:30px;height:30px}
+  .brand b{font-size:clamp(.7rem,3.6vw,.85rem);font-variation-settings:"wdth" 92;letter-spacing:.01em}
+  .nav .wrap{gap:12px}
+  .theme-toggle,.burger{width:44px;height:44px}
+  .burger span{left:11px;right:11px}
+  .burger span:nth-child(1){top:16px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:26px}
+}
+@media (max-width:370px){ .brand svg{display:none} }
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
